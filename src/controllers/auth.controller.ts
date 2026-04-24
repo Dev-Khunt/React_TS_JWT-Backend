@@ -8,6 +8,14 @@ import config from "../config/auth.config";
 
 export const signIn = async (req: Request, res: Response): Promise<void> => {
   try {
+
+    const rememberMe = req.body.rememberMe;
+    if (rememberMe) {
+      config.expire = 86400; // 24 hours in seconds
+    } else {
+      config.expire = 3600; // 1 hour in seconds
+    }
+
     const email = req.body.email;
     if (!email) {
       res.status(400).json({ message: "Email required" });
@@ -41,6 +49,7 @@ export const signIn = async (req: Request, res: Response): Promise<void> => {
       email: rows[0].email,
       role: rows[0].role_id,
     };
+
 
     const token = jwt.sign(payload, config.secret, {
       algorithm: "HS256",
@@ -105,7 +114,7 @@ export const generateToken = async (req: Request, res: Response) => {
       res.status(404).json({ message: "Email not found." });
       return;
     }
-
+    
     const emailToken = jwt.sign({ email }, config.secret, {
       algorithm: "HS256",
       expiresIn: 20,

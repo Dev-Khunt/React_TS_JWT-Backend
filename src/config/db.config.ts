@@ -1,10 +1,8 @@
-import dotenv from "dotenv"
+import dotenv from "dotenv";
 dotenv.config();
 import mysql, { Pool } from "mysql2/promise";
 
-
-const db : Pool= mysql.createPool({
-
+const db: Pool = mysql.createPool({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
@@ -24,6 +22,6 @@ const checkDBConnection = async () => {
   }
 };
 
-checkDBConnection()
+checkDBConnection();
 
 export default db;
